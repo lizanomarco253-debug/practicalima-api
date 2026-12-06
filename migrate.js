@@ -1,5 +1,5 @@
-import bcrypt from 'bcryptjs'
-import { readFileSync } from 'node:fs'
+﻿import bcrypt from 'bcryptjs'
+import seed from './src/data/migrate-info.js'
 import {
   sequelize,
   Usuario,
@@ -11,17 +11,16 @@ import {
   Habilidad,
   Experiencia,
   Enlace,
-} from './src/models/index.js'
+} from './src/models/relaciones.js'
 
 const force = process.argv.includes('--force') || process.argv.includes('--reset')
-const seed = JSON.parse(readFileSync(new URL('./src/data/seed.json', import.meta.url), 'utf8'))
 
 async function main() {
   await sequelize.authenticate()
   console.log('Conexión establecida. Preparando datos semilla...')
 
   if (!force && (await Usuario.count()) > 0) {
-    console.log('La base ya contiene usuarios. Usa "npm run seed -- --force" para restablecer los datos.')
+    console.log('La base ya contiene usuarios. Usa "npm run migrate -- --force" para restablecer los datos.')
     return
   }
 

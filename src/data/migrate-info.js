@@ -1,4 +1,4 @@
-{
+﻿export default {
   "empresas": [
     {
       "id": "e01",
@@ -3758,3 +3758,4 @@
   ],
   "notas": []
 }
+
