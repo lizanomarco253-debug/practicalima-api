@@ -13,7 +13,7 @@ const Empresa = sequelize.define(
     tamano: { type: DataTypes.STRING(40), allowNull: false },
     distrito: { type: DataTypes.STRING(80), allowNull: false, defaultValue: '' },
     descripcion: { type: DataTypes.TEXT, allowNull: false, defaultValue: '' },
-    sitioWeb: { type: DataTypes.STRING(200), allowNull: false, defaultValue: '' },
+    sitioWeb: { type: DataTypes.STRING(200), allowNull: false, defaultValue: '', field: 'sitio_web' },
     direccion: { type: DataTypes.STRING(200), allowNull: false, defaultValue: '' },
     correo: { type: DataTypes.STRING(160), allowNull: false, defaultValue: '' },
     telefono: { type: DataTypes.STRING(40), allowNull: false, defaultValue: '' },
