@@ -1,0 +1,108 @@
+# Pruebas del API para el rol empresa (extensión REST Client de VS Code)
+# Para probar en local cambia @baseUrl por http://localhost:3005
+@baseUrl = https://proyecto-pw-pearl.vercel.app
+@token = PEGA_AQUI_EL_TOKEN
+
+### 1. Iniciar sesión como empresa (cuenta de prueba de la semilla)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "empresa@andesperu.example",
+  "clave": "empresa123"
+}
+
+### 2. Directorio público de empresas
+GET {{baseUrl}}/api/empresas
+
+### 3. Ficha de una empresa
+GET {{baseUrl}}/api/empresas/e01
+
+### 4. Actualizar el perfil de la empresa
+PUT {{baseUrl}}/api/empresas/e01
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "descripcion": "Consultora de transformación digital con 14 años en el mercado.",
+  "telefono": "(01) 415 8820"
+}
+
+### 5. Mis convocatorias (incluye borradores)
+GET {{baseUrl}}/api/empresas/e01/convocatorias
+Authorization: Bearer {{token}}
+
+### 6. Crear convocatoria
+POST {{baseUrl}}/api/convocatorias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "puesto": "Practicante de QA",
+  "descripcion": "Apoyarás en pruebas funcionales y automatizadas.",
+  "funciones": ["Diseñar casos de prueba", "Automatizar pruebas con Playwright"],
+  "carreras": ["Ingeniería de Sistemas"],
+  "habilidades": ["JavaScript", "SQL"],
+  "cicloMinimo": 7,
+  "modalidad": "Híbrido",
+  "jornada": "Medio tiempo",
+  "distrito": "San Isidro",
+  "subvencion": 1500,
+  "vacantes": 2,
+  "fechaPublicacion": "2026-12-06",
+  "fechaCierre": "2027-02-28",
+  "estado": "publicada"
+}
+
+### 7. Editar convocatoria (usa el id devuelto por la petición 6)
+PUT {{baseUrl}}/api/convocatorias/ID_DE_LA_CONVOCATORIA
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vacantes": 3
+}
+
+### 8. Cerrar convocatoria
+PATCH {{baseUrl}}/api/convocatorias/ID_DE_LA_CONVOCATORIA/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "estado": "cerrada"
+}
+
+### 9. Eliminar convocatoria (solo si no tiene postulaciones)
+DELETE {{baseUrl}}/api/convocatorias/ID_DE_LA_CONVOCATORIA
+Authorization: Bearer {{token}}
+
+### 10. Bandeja de postulantes de una convocatoria
+GET {{baseUrl}}/api/convocatorias/c01/postulantes
+Authorization: Bearer {{token}}
+
+### 11. Cambiar el estado de postulaciones en lote
+PATCH {{baseUrl}}/api/convocatorias/c01/postulaciones/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ids": ["ID_DE_LA_POSTULACION"],
+  "estado": "en_revision"
+}
+
+### 12. Guardar nota interna
+PUT {{baseUrl}}/api/convocatorias/c01/postulaciones/ID_DE_LA_POSTULACION/nota
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "texto": "Buen perfil, agendar entrevista."
+}
+
+### 13. Perfil de un postulante
+GET {{baseUrl}}/api/convocatorias/c01/postulaciones/ID_DE_LA_POSTULACION/perfil
+Authorization: Bearer {{token}}
+
+### 14. Otra empresa no puede ver la bandeja -> 403
+GET {{baseUrl}}/api/convocatorias/c02/postulantes
+Authorization: Bearer {{token}}

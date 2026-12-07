@@ -1,18 +1,21 @@
-﻿import { Convocatoria, Empresa } from '../models/relaciones.js'
+import { Convocatoria, Empresa } from '../models/relaciones.js'
+import RepositoryBase from './RepositoryBase.js'
+
+const repoEmpresa = new RepositoryBase(Empresa)
 
 export function listarEmpresas() {
-  return Empresa.findAll({
-    include: [{ model: Convocatoria, as: 'convocatorias', attributes: ['id', 'estado'] }],
+  return repoEmpresa.findAll({
+    include: [{ model: Convocatoria, as: 'convocatorias', attributes: ['id', 'empresaId', 'estado'], separate: true }],
     order: [['nombreComercial', 'ASC']],
   })
 }
 
 export function obtenerEmpresa(id) {
-  return Empresa.findByPk(id, {
-    include: [{ model: Convocatoria, as: 'convocatorias', attributes: ['id', 'estado'] }],
+  return repoEmpresa.findById(id, {
+    include: [{ model: Convocatoria, as: 'convocatorias', attributes: ['id', 'empresaId', 'estado'], separate: true }],
   })
 }
 
 export function actualizarEmpresa(id, datos) {
-  return Empresa.update(datos, { where: { id } })
+  return repoEmpresa.update(datos, { where: { id } })
 }

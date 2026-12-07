@@ -1,4 +1,8 @@
-﻿import { Convocatoria, Empresa, Estudiante, Habilidad, Experiencia, Enlace, NotaPostulacion, Postulacion } from '../models/relaciones.js'
+import { Convocatoria, Empresa, Estudiante, Habilidad, Experiencia, Enlace, NotaPostulacion, Postulacion } from '../models/relaciones.js'
+import RepositoryBase from './RepositoryBase.js'
+
+const repoPostulacion = new RepositoryBase(Postulacion)
+const repoNotaPostulacion = new RepositoryBase(NotaPostulacion)
 
 const incluirConvocatoria = [{
   model: Convocatoria,
@@ -10,14 +14,14 @@ const incluirEstudiante = [{
   model: Estudiante,
   as: 'estudiante',
   include: [
-    { model: Habilidad, as: 'habilidades' },
-    { model: Experiencia, as: 'experiencias' },
-    { model: Enlace, as: 'enlaces' },
+    { model: Habilidad, as: 'habilidades', separate: true },
+    { model: Experiencia, as: 'experiencias', separate: true },
+    { model: Enlace, as: 'enlaces', separate: true },
   ],
 }]
 
 export function listarPostulacionesEstudiante(estudianteId) {
-  return Postulacion.findAll({
+  return repoPostulacion.findAll({
     where: { estudianteId },
     include: incluirConvocatoria,
     order: [['fechaPostulacion', 'DESC'], ['id', 'ASC']],
@@ -25,7 +29,7 @@ export function listarPostulacionesEstudiante(estudianteId) {
 }
 
 export function listarPostulacionesConvocatoria(convocatoriaId) {
-  return Postulacion.findAll({
+  return repoPostulacion.findAll({
     where: { convocatoriaId },
     include: [...incluirConvocatoria, ...incluirEstudiante, { model: NotaPostulacion, as: 'nota' }],
     order: [['fechaPostulacion', 'DESC'], ['id', 'ASC']],
@@ -33,28 +37,28 @@ export function listarPostulacionesConvocatoria(convocatoriaId) {
 }
 
 export function obtenerPostulacion(id) {
-  return Postulacion.findByPk(id, {
+  return repoPostulacion.findById(id, {
     include: [...incluirConvocatoria, ...incluirEstudiante, { model: NotaPostulacion, as: 'nota' }],
   })
 }
 
 export function buscarPostulacionEstudianteConvocatoria(estudianteId, convocatoriaId) {
-  return Postulacion.findOne({ where: { estudianteId, convocatoriaId } })
+  return repoPostulacion.findOne({ where: { estudianteId, convocatoriaId } })
 }
 
 export function crearPostulacion(datos, opciones = {}) {
-  return Postulacion.create(datos, opciones)
+  return repoPostulacion.create(datos, opciones)
 }
 
 export function actualizarPostulacion(id, datos) {
-  return Postulacion.update(datos, { where: { id } })
+  return repoPostulacion.update(datos, { where: { id } })
 }
 
 export async function guardarNota({ id, empresaId, postulacionId, texto }) {
-  const existente = await NotaPostulacion.findOne({ where: { postulacionId } })
+  const existente = await repoNotaPostulacion.findOne({ where: { postulacionId } })
   if (existente) {
     await existente.update({ empresaId, texto })
     return existente
   }
-  return NotaPostulacion.create({ id, empresaId, postulacionId, texto })
+  return repoNotaPostulacion.create({ id, empresaId, postulacionId, texto })
 }

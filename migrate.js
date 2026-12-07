@@ -19,12 +19,13 @@ async function main() {
   await sequelize.authenticate()
   console.log('Conexión establecida. Preparando datos semilla...')
 
+  // Crea las tablas que falten (o las recrea con --force) antes de consultar.
+  await sequelize.sync({ force })
+
   if (!force && (await Usuario.count()) > 0) {
     console.log('La base ya contiene usuarios. Usa "npm run migrate -- --force" para restablecer los datos.')
     return
   }
-
-  await sequelize.sync({ force })
 
   const usuarios = await Promise.all(
     seed.usuarios.map(async ({ clave, ...usuario }) => ({

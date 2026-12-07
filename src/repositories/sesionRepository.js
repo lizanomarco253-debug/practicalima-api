@@ -1,11 +1,14 @@
-﻿import { Op } from 'sequelize'
+import { Op } from 'sequelize'
 import { Sesion, Usuario } from '../models/relaciones.js'
 import { nuevoToken } from '../utils/ids.js'
+import RepositoryBase from './RepositoryBase.js'
+
+const repoSesion = new RepositoryBase(Sesion)
 
 const DURACION_MS = 1000 * 60 * 60 * 24 * 7
 
 export function crearSesion(usuarioId) {
-  return Sesion.create({
+  return repoSesion.create({
     token: nuevoToken(),
     usuarioId,
     expiraEn: new Date(Date.now() + DURACION_MS),
@@ -13,16 +16,16 @@ export function crearSesion(usuarioId) {
 }
 
 export function buscarSesionValida(token) {
-  return Sesion.findOne({
+  return repoSesion.findOne({
     where: { token, expiraEn: { [Op.gt]: new Date() } },
     include: [{ model: Usuario, as: 'usuario' }],
   })
 }
 
 export function eliminarSesion(token) {
-  return Sesion.destroy({ where: { token } })
+  return repoSesion.destroy({ where: { token } })
 }
 
 export function eliminarSesionesVencidas() {
-  return Sesion.destroy({ where: { expiraEn: { [Op.lte]: new Date() } } })
+  return repoSesion.destroy({ where: { expiraEn: { [Op.lte]: new Date() } } })
 }

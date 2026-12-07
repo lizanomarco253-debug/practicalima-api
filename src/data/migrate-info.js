@@ -704,7 +704,7 @@
       "vacantes": 2,
       "beneficios": "Movilidad, seguro EPS y horario flexible en época de exámenes.",
       "fechaPublicacion": "2026-09-18",
-      "fechaCierre": "2026-11-15",
+      "fechaCierre": "2027-03-15",
       "estado": "publicada"
     },
     {
@@ -736,7 +736,7 @@
       "vacantes": 3,
       "beneficios": "Seguro EPS, almuerzo subsidiado y capacitaciones internas.",
       "fechaPublicacion": "2026-09-20",
-      "fechaCierre": "2026-11-20",
+      "fechaCierre": "2027-03-20",
       "estado": "publicada"
     },
     {
@@ -767,7 +767,7 @@
       "vacantes": 2,
       "beneficios": "Movilidad y certificación interna en redes.",
       "fechaPublicacion": "2026-09-25",
-      "fechaCierre": "2026-10-22",
+      "fechaCierre": "2027-02-19",
       "estado": "publicada"
     },
     {
@@ -799,7 +799,7 @@
       "vacantes": 1,
       "beneficios": "Horario flexible y días libres en época de exámenes.",
       "fechaPublicacion": "2026-09-28",
-      "fechaCierre": "2026-11-05",
+      "fechaCierre": "2027-03-05",
       "estado": "publicada"
     },
     {
@@ -831,7 +831,7 @@
       "vacantes": 2,
       "beneficios": "Descuento en tiendas y seguro EPS.",
       "fechaPublicacion": "2026-09-15",
-      "fechaCierre": "2026-10-25",
+      "fechaCierre": "2027-02-22",
       "estado": "publicada"
     },
     {
@@ -862,7 +862,7 @@
       "vacantes": 1,
       "beneficios": "Seguro EPS y descuentos en atenciones médicas.",
       "fechaPublicacion": "2026-09-30",
-      "fechaCierre": "2026-11-30",
+      "fechaCierre": "2027-03-30",
       "estado": "publicada"
     },
     {
@@ -894,7 +894,7 @@
       "vacantes": 2,
       "beneficios": "Movilidad, seguro EPS y bono por desempeño.",
       "fechaPublicacion": "2026-09-10",
-      "fechaCierre": "2026-11-10",
+      "fechaCierre": "2027-03-10",
       "estado": "publicada"
     },
     {
@@ -925,7 +925,7 @@
       "vacantes": 1,
       "beneficios": "Seguro EPS, productos de la empresa y horario flexible.",
       "fechaPublicacion": "2026-09-12",
-      "fechaCierre": "2026-10-08",
+      "fechaCierre": "2027-02-05",
       "estado": "publicada"
     },
     {
@@ -957,7 +957,7 @@
       "vacantes": 2,
       "beneficios": "Trabajo remoto y descuento en tiendas.",
       "fechaPublicacion": "2026-09-22",
-      "fechaCierre": "2026-11-12",
+      "fechaCierre": "2027-03-12",
       "estado": "publicada"
     },
     {
@@ -988,7 +988,7 @@
       "vacantes": 1,
       "beneficios": "Movilidad, seguro EPS y almuerzo.",
       "fechaPublicacion": "2026-09-26",
-      "fechaCierre": "2026-11-18",
+      "fechaCierre": "2027-03-18",
       "estado": "publicada"
     },
     {
@@ -1020,7 +1020,7 @@
       "vacantes": 2,
       "beneficios": "Seguro EPS y capacitación en modelos de riesgo.",
       "fechaPublicacion": "2026-09-29",
-      "fechaCierre": "2026-11-25",
+      "fechaCierre": "2027-03-25",
       "estado": "publicada"
     },
     {
@@ -1051,7 +1051,7 @@
       "vacantes": 2,
       "beneficios": "Seguro EPS y horario flexible en época de exámenes.",
       "fechaPublicacion": "2026-10-01",
-      "fechaCierre": "2026-12-01",
+      "fechaCierre": "2027-03-31",
       "estado": "publicada"
     },
     {
@@ -1083,7 +1083,7 @@
       "vacantes": 3,
       "beneficios": "Movilidad, productos de la empresa y seguro EPS.",
       "fechaPublicacion": "2026-09-27",
-      "fechaCierre": "2026-11-08",
+      "fechaCierre": "2027-03-08",
       "estado": "publicada"
     },
     {
@@ -1115,7 +1115,7 @@
       "vacantes": 1,
       "beneficios": "Seguro EPS y productos de la empresa.",
       "fechaPublicacion": "2026-10-02",
-      "fechaCierre": "2026-11-28",
+      "fechaCierre": "2027-03-28",
       "estado": "publicada"
     },
     {
@@ -1146,7 +1146,7 @@
       "vacantes": 2,
       "beneficios": "Formación directa con los socios del estudio.",
       "fechaPublicacion": "2026-09-21",
-      "fechaCierre": "2026-10-30",
+      "fechaCierre": "2027-02-27",
       "estado": "publicada"
     },
     {
@@ -1178,7 +1178,7 @@
       "vacantes": 2,
       "beneficios": "Trabajo remoto y horario flexible.",
       "fechaPublicacion": "2026-09-24",
-      "fechaCierre": "2026-10-28",
+      "fechaCierre": "2027-02-25",
       "estado": "publicada"
     },
     {
@@ -1210,7 +1210,7 @@
       "vacantes": 1,
       "beneficios": "Horario flexible y licencias de software.",
       "fechaPublicacion": "2026-10-03",
-      "fechaCierre": "2026-11-22",
+      "fechaCierre": "2027-03-22",
       "estado": "publicada"
     },
     {
@@ -1242,7 +1242,7 @@
       "vacantes": 1,
       "beneficios": "Movilidad, seguro EPS y certificación Scrum.",
       "fechaPublicacion": "2026-09-19",
-      "fechaCierre": "2026-11-02",
+      "fechaCierre": "2027-03-02",
       "estado": "publicada"
     },
     {
@@ -1272,7 +1272,7 @@
       "vacantes": 1,
       "beneficios": "Seguro EPS y descuentos en atenciones médicas.",
       "fechaPublicacion": "2026-09-23",
-      "fechaCierre": "2026-11-14",
+      "fechaCierre": "2027-03-14",
       "estado": "publicada"
     },
     {
@@ -1303,7 +1303,7 @@
       "vacantes": 1,
       "beneficios": "Trabajo remoto y certificaciones en seguridad.",
       "fechaPublicacion": "2026-10-01",
-      "fechaCierre": "2026-12-10",
+      "fechaCierre": "2027-04-09",
       "estado": "publicada"
     },
     {
@@ -1335,7 +1335,7 @@
       "vacantes": 2,
       "beneficios": "Trabajo remoto, horario flexible y días libres en época de exámenes.",
       "fechaPublicacion": "2026-09-29",
-      "fechaCierre": "2026-11-16",
+      "fechaCierre": "2027-03-16",
       "estado": "publicada"
     },
     {
@@ -1368,7 +1368,7 @@
       "vacantes": 1,
       "beneficios": "Movilidad, seguro EPS y bono por desempeño.",
       "fechaPublicacion": "2026-09-17",
-      "fechaCierre": "2026-10-20",
+      "fechaCierre": "2027-02-17",
       "estado": "publicada"
     },
     {
@@ -1399,7 +1399,7 @@
       "vacantes": 1,
       "beneficios": "Movilidad y descuento en tiendas.",
       "fechaPublicacion": "2026-09-25",
-      "fechaCierre": "2026-11-06",
+      "fechaCierre": "2027-03-06",
       "estado": "publicada"
     },
     {
@@ -1429,7 +1429,7 @@
       "vacantes": 1,
       "beneficios": "Seguro EPS y descuentos en atenciones médicas.",
       "fechaPublicacion": "2026-09-30",
-      "fechaCierre": "2026-11-19",
+      "fechaCierre": "2027-03-19",
       "estado": "publicada"
     },
     {
@@ -1460,7 +1460,7 @@
       "vacantes": 1,
       "beneficios": "Trabajo remoto y horario flexible.",
       "fechaPublicacion": "2026-10-02",
-      "fechaCierre": "2026-11-27",
+      "fechaCierre": "2027-03-27",
       "estado": "publicada"
     },
     {
@@ -1552,7 +1552,7 @@
       "vacantes": 1,
       "beneficios": "Trabajo remoto y horario flexible.",
       "fechaPublicacion": null,
-      "fechaCierre": "2026-12-15",
+      "fechaCierre": "2027-04-14",
       "estado": "borrador"
     }
   ],

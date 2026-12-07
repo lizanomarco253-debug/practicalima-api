@@ -75,6 +75,7 @@ export async function crear(empresaId, datos) {
   validar(datos)
   const id = nuevoId('conv')
   const base = {
+    ...normalizarDatos(datos),
     id,
     empresaId,
     puesto: String(datos.puesto).trim(),

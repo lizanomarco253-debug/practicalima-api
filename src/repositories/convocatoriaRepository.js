@@ -1,5 +1,8 @@
-﻿import { Op } from 'sequelize'
+import { Op } from 'sequelize'
 import { Convocatoria, Empresa, Postulacion } from '../models/relaciones.js'
+import RepositoryBase from './RepositoryBase.js'
+
+const repoConvocatoria = new RepositoryBase(Convocatoria)
 
 const incluirEmpresa = [{ model: Empresa, as: 'empresa' }]
 
@@ -8,11 +11,11 @@ export async function listarConvocatorias({ estado, empresaId, q, carrera, modal
   if (estado) where.estado = estado
   if (empresaId) where.empresaId = empresaId
 
-  const lista = await Convocatoria.findAll({
+  const lista = await repoConvocatoria.findAll({
     where,
     include: [
       ...incluirEmpresa,
-      { model: Postulacion, as: 'postulaciones', attributes: ['id'] },
+      { model: Postulacion, as: 'postulaciones', attributes: ['id', 'convocatoriaId'], separate: true },
     ],
     order: [['fechaCierre', 'ASC'], ['id', 'ASC']],
   })
@@ -31,13 +34,14 @@ export async function listarConvocatorias({ estado, empresaId, q, carrera, modal
 }
 
 export function obtenerConvocatoria(id) {
-  return Convocatoria.findByPk(id, {
+  return repoConvocatoria.findById(id, {
     include: [
       ...incluirEmpresa,
       {
         model: Postulacion,
         as: 'postulaciones',
-        attributes: ['id', 'estudianteId', 'estado'],
+        attributes: ['id', 'convocatoriaId', 'estudianteId', 'estado'],
+        separate: true,
       },
     ],
   })
@@ -46,23 +50,23 @@ export function obtenerConvocatoria(id) {
 export function convocatoriasDeEmpresa(empresaId, { incluirBorradores = true } = {}) {
   const where = { empresaId }
   if (!incluirBorradores) where.estado = { [Op.ne]: 'borrador' }
-  return Convocatoria.findAll({
+  return repoConvocatoria.findAll({
     where,
     include: [
-      { model: Postulacion, as: 'postulaciones', attributes: ['id'] },
+      { model: Postulacion, as: 'postulaciones', attributes: ['id', 'convocatoriaId'], separate: true },
     ],
     order: [['id', 'ASC']],
   })
 }
 
 export function crearConvocatoria(datos, opciones = {}) {
-  return Convocatoria.create(datos, opciones)
+  return repoConvocatoria.create(datos, opciones)
 }
 
 export function actualizarConvocatoria(id, datos) {
-  return Convocatoria.update(datos, { where: { id } })
+  return repoConvocatoria.update(datos, { where: { id } })
 }
 
 export function eliminarConvocatoria(id) {
-  return Convocatoria.destroy({ where: { id } })
+  return repoConvocatoria.destroy({ where: { id } })
 }

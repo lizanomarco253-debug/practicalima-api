@@ -1,0 +1,128 @@
+# Pruebas del API (extensión REST Client de VS Code). Separa cada petición con ###
+# Para probar en local cambia @baseUrl por http://localhost:3005
+@baseUrl = https://proyecto-pw-pearl.vercel.app
+# Copia aquí el "token" que devuelve el login (petición 2)
+@token = PEGA_AQUI_EL_TOKEN
+
+### 1. Salud del API -> 200 {"message":"HEALTHY","code":200}
+GET {{baseUrl}}/
+
+### 2. Iniciar sesión como estudiante (cuenta de prueba de la semilla)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "mariana.quispe@aloe.ulima.edu.pe",
+  "clave": "ulima123"
+}
+
+### 3. Usuario de la sesión
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### 4. Catálogo público de convocatorias (sin sesión)
+GET {{baseUrl}}/api/convocatorias
+
+### 5. Filtrar el catálogo por carrera y modalidad
+GET {{baseUrl}}/api/convocatorias?carrera=Ingeniería de Sistemas&modalidad=Híbrido
+
+### 6. Detalle de una convocatoria
+GET {{baseUrl}}/api/convocatorias/c01
+
+### 7. Perfil del estudiante
+GET {{baseUrl}}/api/estudiantes/est-001/perfil
+Authorization: Bearer {{token}}
+
+### 8. Actualizar datos personales
+PUT {{baseUrl}}/api/estudiantes/est-001
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "distrito": "La Molina",
+  "telefono": "987654321"
+}
+
+### 9. Agregar una habilidad (409 si ya existe)
+POST {{baseUrl}}/api/estudiantes/est-001/habilidades
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "TypeScript",
+  "nivel": "Intermedio"
+}
+
+### 10. Cambiar el nivel de una habilidad (usa un id de la respuesta anterior)
+PUT {{baseUrl}}/api/estudiantes/est-001/habilidades/ID_DE_LA_HABILIDAD
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nivel": "Avanzado"
+}
+
+### 11. Eliminar una habilidad
+DELETE {{baseUrl}}/api/estudiantes/est-001/habilidades/ID_DE_LA_HABILIDAD
+Authorization: Bearer {{token}}
+
+### 12. Agregar experiencia
+POST {{baseUrl}}/api/estudiantes/est-001/experiencias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "cargo": "Asistente de laboratorio",
+  "organizacion": "Universidad de Lima",
+  "desde": "2025-03",
+  "actual": true,
+  "descripcion": "Apoyo en prácticas de Bases de Datos."
+}
+
+### 13. Agregar enlace
+POST {{baseUrl}}/api/estudiantes/est-001/enlaces
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "tipo": "Portafolio",
+  "url": "marianaquispe.dev"
+}
+
+### 14. Mis postulaciones
+GET {{baseUrl}}/api/estudiantes/est-001/postulaciones
+Authorization: Bearer {{token}}
+
+### 15. Postular a una convocatoria (400 si ya postuló)
+POST {{baseUrl}}/api/estudiantes/est-001/postulaciones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "convocatoriaId": "c20",
+  "mensaje": "Me interesa el puesto."
+}
+
+### 16. Retirar una postulación
+PATCH {{baseUrl}}/api/postulaciones/ID_DE_LA_POSTULACION/retirar
+Authorization: Bearer {{token}}
+
+### 17. Convocatorias guardadas
+GET {{baseUrl}}/api/estudiantes/est-001/guardadas
+Authorization: Bearer {{token}}
+
+### 18. Guardar una convocatoria
+POST {{baseUrl}}/api/estudiantes/est-001/guardadas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "convocatoriaId": "c20"
+}
+
+### 19. Quitar de guardadas
+DELETE {{baseUrl}}/api/estudiantes/est-001/guardadas/c20
+Authorization: Bearer {{token}}
+
+### 20. Ruta inexistente -> 404
+GET {{baseUrl}}/api/no-existe

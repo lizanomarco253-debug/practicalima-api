@@ -1,19 +1,40 @@
-import { Sequelize } from 'sequelize';
-import pg from 'pg';
+import { Sequelize } from 'sequelize'
+import pg from 'pg'
 
-const hostname = 'localhost';
-const username = 'postgres';
-const password = 'adrian';
-const database = 'proyecto_pw_db';
-const port =  5432;
-const dialect = 'postgres';
+// En local se lee el archivo .env (si existe). En Vercel la variable
+// DATABASE_URL se configura en Settings > Environment Variables.
+try {
+  process.loadEnvFile()
+} catch {
+  // Sin archivo .env: se usan las variables del entorno.
+}
 
-const sequelize = new Sequelize(database, username, password, {
-  host: hostname,
-  port,
-  dialect,
-  dialectModule: pg
-})
+const url = process.env.DATABASE_URL || ''
 
+// Respaldo para desarrollo con PostgreSQL local
+const hostname = 'localhost'
+const username = 'postgres'
+const password = 'postgres'
+const database = 'proyecto_pw_db'
+const port = 5432
+const dialect = 'postgres'
 
-export default sequelize;
+const sequelize = url
+  ? new Sequelize(url, {
+      dialect,
+      dialectModule: pg,
+      dialectOptions: {
+        ssl: { require: true, rejectUnauthorized: false },
+      },
+      pool: { max: 2 },
+      logging: false,
+    })
+  : new Sequelize(database, username, password, {
+      host: hostname,
+      port,
+      dialect,
+      dialectModule: pg,
+      logging: false,
+    })
+
+export default sequelize

@@ -7,13 +7,16 @@ export function normalizarFecha(valor) {
   return null
 }
 
+// Fechas en hora de Lima: el servidor de Vercel trabaja en UTC.
+const ZONA = 'America/Lima'
+
 export function fechaHoy() {
-  return new Date().toISOString().slice(0, 10)
+  return new Date().toLocaleDateString('en-CA', { timeZone: ZONA })
 }
 
 export function fechaHoraDemo() {
   const ahora = new Date()
-  const fecha = ahora.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' })
-  const hora = ahora.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false })
+  const fecha = ahora.toLocaleDateString('es-PE', { timeZone: ZONA, day: '2-digit', month: '2-digit', year: 'numeric' })
+  const hora = ahora.toLocaleTimeString('es-PE', { timeZone: ZONA, hour: '2-digit', minute: '2-digit', hour12: false })
   return `${fecha} · ${hora}`
 }

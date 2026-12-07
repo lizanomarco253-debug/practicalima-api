@@ -1,4 +1,7 @@
-﻿import { Convocatoria, Empresa, Guardada } from '../models/relaciones.js'
+import { Convocatoria, Empresa, Guardada } from '../models/relaciones.js'
+import RepositoryBase from './RepositoryBase.js'
+
+const repoGuardada = new RepositoryBase(Guardada)
 
 const incluirConvocatoria = [{
   model: Convocatoria,
@@ -7,7 +10,7 @@ const incluirConvocatoria = [{
 }]
 
 export function listarGuardadas(estudianteId) {
-  return Guardada.findAll({
+  return repoGuardada.findAll({
     where: { estudianteId },
     include: incluirConvocatoria,
     order: [['fechaGuardado', 'DESC']],
@@ -15,13 +18,13 @@ export function listarGuardadas(estudianteId) {
 }
 
 export function buscarGuardada(estudianteId, convocatoriaId) {
-  return Guardada.findOne({ where: { estudianteId, convocatoriaId } })
+  return repoGuardada.findOne({ where: { estudianteId, convocatoriaId } })
 }
 
 export function crearGuardada(datos) {
-  return Guardada.create(datos)
+  return repoGuardada.create(datos)
 }
 
 export function eliminarGuardada(estudianteId, convocatoriaId) {
-  return Guardada.destroy({ where: { estudianteId, convocatoriaId } })
+  return repoGuardada.destroy({ where: { estudianteId, convocatoriaId } })
 }
